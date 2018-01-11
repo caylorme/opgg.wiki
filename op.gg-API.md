@@ -1,5 +1,5 @@
 ## data-user_id
-GET REQUEST: https://pubg.op.gg/user/**JSon_**?server=na
+GET REQUEST: https://pubg.op.gg/user/JSon_?server=na
 
 RESPONSE:
 ![](https://image.ibb.co/fcSC96/Screen_Shot_2018_01_10_at_10_23_30_PM.png)
@@ -11,7 +11,39 @@ In the example above, the ID for **JSon_** is **59fe05b72589de0001f8ce5c**
 I'm assuming this is some server-side ID for the op.gg database.
 
 ## User Stats
-GET REQUEST: https://pubg.op.gg/api/users/**59fe05b72589de0001f8ce5c**/ranked-stats?season=**2018-01**&server=**na**&queue_size=4&mode=**fpp**
+GET REQUEST: https://pubg.op.gg/api/users/59fe05b72589de0001f8ce5c/ranked-stats?season=2018-01&server=na&queue_size=4&mode=fpp
+
+For this request, we have a few parameters that can be modified. The user being the first, followed by **season**, **server**, **queue_size_**, and **mode**.
+All possible values are unknown to me at the moment, but I'm assuming most of these are easily determined and can be discovered using the op.gg web interface.
 
 RESPONSE:
-`{"stats":{"rating":2230,"matches_cnt":185,"win_matches_cnt":78,"topten_matches_cnt":164,"kills_sum":392,"kills_max":8,"assists_sum":156,"headshot_kills_sum":82,"deaths_sum":107,"longest_kill_max":508,"rank_avg":4.513513513513513,"damage_dealt_avg":285.9538293069189,"time_survived_avg":1466.6452756756755,"_model_0":"API\\UserRankedStatsStats"},"ranks":{"rating":219,"_model_1":"API\\UserRankedStatsRanks"},"max_ranks":{"rating":469760,"_model_2":"API\\UserRankedStatsRanks"},"_model_3":"API\\UserRankedStats"}`
+```
+{
+	"stats": {
+		"rating": 2230,
+		"matches_cnt": 185,
+		"win_matches_cnt": 78,
+		"topten_matches_cnt": 164,
+		"kills_sum": 392,
+		"kills_max": 8,
+		"assists_sum": 156,
+		"headshot_kills_sum": 82,
+		"deaths_sum": 107,
+		"longest_kill_max": 508,
+		"rank_avg": 4.513513513513513,
+		"damage_dealt_avg": 285.9538293069189,
+		"time_survived_avg": 1466.6452756756755,
+		"_model_0": "API\\UserRankedStatsStats"
+	},
+	"ranks": {
+		"rating": 219,
+		"_model_1": "API\\UserRankedStatsRanks"
+	},
+	"max_ranks": {
+		"rating": 469760,
+		"_model_2": "API\\UserRankedStatsRanks"
+	},
+	"_model_3": "API\\UserRankedStats"
+}
+```
+This response contains all of the data we need for the basic stats of the user.
